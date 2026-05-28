@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Outdated sales document change documentation",
+    "description": "Outdated documentation for displaying changes made in a sales document in Sales for SAP S/4HANA 1709 SPS05 and 1809 SPS03.",
+    "priority": "P4"
+  },
+  {
+    "title": "Sales order item priority changes not updating PP/DS",
+    "description": "Priority and characteristics changes in a sales order item do not update in PP/DS planning.",
+    "priority": "P2"
+  },
+  {
+    "title": "Print-ready document documentation correction",
+    "description": "Documentation correction for print-ready documents Europe in Sales and Distribution SD for various SAP S/4HANA country versions.",
+    "priority": "P4"
+  },
+  {
+    "title": "Incorrect date range in Brazil ITMF history",
+    "description": "Incorrect From Date and To Date in ITMF_D_MD_HIST table in Brazil and Tax Declaration Framework for material master data.",
+    "priority": "P2"
+  },
+  {
+    "title": "Missing ACM audit and credit report tiles",
+    "description": "Missing Audit Sequence and Credit Sales Report tiles in Agricultural Contracts Management ACM 1809 FPS1.",
+    "priority": "P3"
+  },
+  {
+    "title": "Trade Management 4.0 defect corrections",
+    "description": "SAP Trade Management 4.0 defects including promotion date shift, product deletion, API checks, and synchronization process improvements.",
+    "priority": "P2"
+  },
+  {
+    "title": "Trade Management BW/4HANA query and navigation issues",
+    "description": "SAP Trade Management 1.0 for SAP BW/4HANA issues including user navigation dumps, incorrect BW queries, missing efficiency rates, and alternative assortment product filter problems.",
+    "priority": "P2"
+  },
+  {
+    "title": "APO final assembly checkbox not disabled",
+    "description": "Checkbox Planning without final assembly in APO transaction is not disabled as expected.",
+    "priority": "P3"
+  },
+  {
+    "title": "Missing advanced planning checkbox for resources",
+    "description": "Missing advanced planning checkbox for resource creation issue in PP/DS.",
+    "priority": "P3"
+  },
+  {
+    "title": "PP/DS log message clarifications",
+    "description": "Log message clarifications needed for PP/DS product version and planning relevance.",
+    "priority": "P4"
+  },
+  {
+    "title": "Retail feasibility analysis corrections",
+    "description": "Feasibility analysis objects and functionality corrections delivered in SAP S/4HANA Retail 1709 FPS2.",
+    "priority": "P3"
+  },
+  {
+    "title": "Material master data inconsistency handling",
+    "description": "Error handling for material master data inconsistencies requiring a series of SAP Notes to be applied.",
+    "priority": "P2"
+  },
+  {
+    "title": "Missing CO41 production order log messages",
+    "description": "Missing log messages for production orders and planned orders in transaction code CO41.",
+    "priority": "P3"
+  },
+  {
+    "title": "FI posting period and document inconsistencies",
+    "description": "Incorrect posting period locking and financial document inconsistencies in FI.",
+    "priority": "P1"
+  },
+  {
+    "title": "Asset accounting posting and depreciation issues",
+    "description": "Issues with asset accounting posting and depreciation calculation.",
+    "priority": "P1"
+  },
+  {
+    "title": "CO internal order and activity price correction",
+    "description": "Controller area-related correction for CO internal orders and activity price calculation.",
+    "priority": "P2"
+  },
+  {
+    "title": "Controlling budgeting and commitment defects",
+    "description": "Problems with budgeting and commitments in Controlling.",
+    "priority": "P2"
+  },
+  {
+    "title": "Inventory management document inconsistencies",
+    "description": "Defects related to inventory management document inconsistencies.",
+    "priority": "P2"
+  },
+  {
+    "title": "Purchase order pricing conditions not updated",
+    "description": "Purchase order pricing conditions are not updated correctly.",
+    "priority": "P2"
+  },
+  {
+    "title": "Material valuation inconsistency after goods receipt",
+    "description": "Material valuation inconsistencies after goods receipt posting.",
+    "priority": "P1"
+  },
+  {
+    "title": "Batch and serial number processing errors",
+    "description": "Errors in batch management and serial number processing.",
+    "priority": "P2"
+  },
+  {
+    "title": "Billing document and credit memo corrections",
+    "description": "Defects related to billing document processing and credit memo corrections.",
+    "priority": "P2"
+  },
+  {
+    "title": "Sales order incomplete after migration",
+    "description": "Sales order has incomplete data after migration or data load.",
+    "priority": "P2"
+  },
+  {
+    "title": "SD and MM transaction authorization issues",
+    "description": "Transaction authorization issues impacting SD and MM processes.",
+    "priority": "P2"
+  },
+  {
+    "title": "Delivery scheduling and shipment documentation issues",
+    "description": "Problems with delivery scheduling and shipment documentation.",
+    "priority": "P2"
+  },
+  {
+    "title": "Incorrect tax calculation in finance and sales",
+    "description": "Incorrect tax calculation cases in finance and sales areas.",
+    "priority": "P1"
+  },
+  {
+    "title": "Cost center planning mismatch",
+    "description": "Issues with cost center planning and actual postings mismatches.",
+    "priority": "P2"
+  },
+  {
+    "title": "Production order confirmations and variance defects",
+    "description": "Defects related to production order confirmations and variance calculations.",
+    "priority": "P2"
+  },
+  {
+    "title": "Purchase requisition approval workflow inconsistencies",
+    "description": "Workflow inconsistencies in purchase requisition approvals.",
+    "priority": "P2"
+  },
+  {
+    "title": "Intercompany billing financial closing errors",
+    "description": "Errors in financial closing activities, specifically intercompany billing.",
+    "priority": "P1"
+  }
+]

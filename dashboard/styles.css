@@ -1,0 +1,338 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --ink: #19202a;
+  --muted: #647084;
+  --line: #d9deea;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --green: #047857;
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #eef2ff, var(--bg) 36rem);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+button,
+.fileButton {
+  background: var(--blue);
+  border: 0;
+  border-radius: 0.7rem;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+button:hover,
+.fileButton:hover {
+  filter: brightness(0.95);
+}
+
+.fileButton input {
+  display: none;
+}
+
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(40rem, 1fr) 30rem;
+  padding: 0 2rem 2rem;
+}
+
+.canvas,
+.panel,
+.demoPanel {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.canvas {
+  display: grid;
+  gap: 2rem;
+  min-height: 44rem;
+  padding: 2rem;
+  position: relative;
+}
+
+.canvas::before {
+  background:
+    linear-gradient(90deg, transparent 0 15%, var(--line) 15% 15.25%, transparent 15.25% 100%),
+    linear-gradient(90deg, transparent 0 48%, var(--line) 48% 48.25%, transparent 48.25% 100%),
+    linear-gradient(90deg, transparent 0 82%, var(--line) 82% 82.25%, transparent 82.25% 100%);
+  content: "";
+  inset: 4rem 4rem;
+  opacity: 0.8;
+  pointer-events: none;
+  position: absolute;
+}
+
+.lane,
+.agentGrid,
+.customSection {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.agentGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(8rem, 1fr));
+}
+
+.node {
+  background: var(--card);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  min-height: 4.5rem;
+  min-width: 9.5rem;
+  padding: 1rem;
+}
+
+.node.secondary {
+  border-color: #f59e0b;
+}
+
+.node.agent {
+  border-color: #10b981;
+}
+
+.node.custom {
+  border-color: var(--purple);
+}
+
+.node.active {
+  background: #eff6ff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.node.hasConfig::after {
+  color: var(--green);
+  content: "tasks/actions";
+  display: block;
+  font-size: 0.72rem;
+  margin-top: 0.4rem;
+}
+
+.customSection {
+  align-items: stretch;
+  background: #faf5ff;
+  border: 1px dashed #c4b5fd;
+  border-radius: 1rem;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.customNodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+label {
+  color: var(--muted);
+  display: grid;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 0.4rem;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  color: var(--ink);
+  font: 0.9rem Consolas, "Courier New", monospace;
+  padding: 0.8rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.dangerButton {
+  background: #dc2626;
+}
+
+.actionBuilder {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.examples {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+pre {
+  color: #334155;
+  font-size: 0.8rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.status {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.75rem;
+  color: #065f46;
+  padding: 0.75rem;
+}
+
+.demoPanel {
+  margin: 0 2rem 2rem;
+  padding: 1.5rem;
+}
+
+.demoHeader {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.demoControls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.capabilityCards {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 1.25rem 0;
+}
+
+.capabilityCard {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1rem;
+}
+
+.capabilityCard strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.capabilityCard.enabled {
+  border-color: #86efac;
+}
+
+.demoGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1.2fr 1fr;
+}
+
+.demoCard {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.eventStream,
+.checkpointTimeline,
+.resolutionSummary {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.eventPill,
+.checkpointItem {
+  align-items: center;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  display: flex;
+  font-size: 0.84rem;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+}
+
+.checkpointItem {
+  background: #faf5ff;
+  border-color: #ddd6fe;
+  border-radius: 0.75rem;
+}
+
+.node.streamed {
+  background: #ecfdf5;
+  border-color: #22c55e;
+}
+
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .capabilityCards,
+  .demoGrid {
+    grid-template-columns: 1fr;
+  }
+}

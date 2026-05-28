@@ -1,0 +1,156 @@
+{
+  "custom_nodes": [
+    {
+      "id": "fine_tune_gate",
+      "label": "Fine-tune Gate",
+      "after": "accept"
+    }
+  ],
+  "nodes": {
+    "intake": {
+      "tasks": [
+        "Create or reuse the ticket reference.",
+        "Normalize priority before routing."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "intake reviewed from visual workflow config"
+        }
+      ]
+    },
+    "dispose": {
+      "tasks": [
+        "Score the ticket against SAP functional domains.",
+        "Flag low-confidence routing for arbitration."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "routing disposition checked"
+        }
+      ]
+    },
+    "arbitrate": {
+      "tasks": [
+        "Apply the selected reviewer queue when routing is contested."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "arbitration action point reached"
+        }
+      ]
+    },
+    "resolve_sd": {
+      "tasks": [
+        "Generate Sales and Distribution candidate fixes."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "SD agent candidate generation tuned"
+        }
+      ]
+    },
+    "resolve_mm": {
+      "tasks": [
+        "Generate Materials Management candidate fixes."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "MM agent candidate generation tuned"
+        }
+      ]
+    },
+    "resolve_pp": {
+      "tasks": [
+        "Generate Production Planning and PP/DS candidate fixes."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "PP agent candidate generation tuned"
+        }
+      ]
+    },
+    "resolve_fico": {
+      "tasks": [
+        "Generate FI/CO candidate fixes."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "FI/CO agent candidate generation tuned"
+        }
+      ]
+    },
+    "accept": {
+      "tasks": [
+        "Choose the accepted candidate.",
+        "Require extra review for high-priority defects."
+      ],
+      "actions": [
+        {
+          "type": "require_manual_review",
+          "when": {
+            "field": "priority",
+            "equals": "P1"
+          },
+          "message": "P1 ticket requires manual acceptance review"
+        }
+      ]
+    },
+    "bundle": {
+      "tasks": [
+        "Convert the accepted candidate into deployable SAP steps."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "bundle task list reviewed"
+        }
+      ]
+    },
+    "execute": {
+      "tasks": [
+        "Execute the bundle in a single simulated S/4HANA session."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "execution checkpoint reached"
+        }
+      ]
+    },
+    "learn": {
+      "tasks": [
+        "Record feedback for agent fine-tuning."
+      ],
+      "actions": [
+        {
+          "type": "set_state",
+          "field": "fine_tuning_signal",
+          "value": "feedback_recorded"
+        }
+      ]
+    },
+    "fine_tune_gate": {
+      "tasks": [
+        "Review accepted candidate before learning signal is recorded."
+      ],
+      "actions": [
+        {
+          "type": "add_log",
+          "message": "custom fine-tune gate reached after accept"
+        },
+        {
+          "type": "set_state",
+          "field": "fine_tuning_signal",
+          "value": "custom_gate_reviewed"
+        }
+      ]
+    }
+  }
+}

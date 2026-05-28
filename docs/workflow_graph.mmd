@@ -1,0 +1,20 @@
+graph TD
+  start([START]) --> intake
+  intake --> dispose
+  dispose -- contested --> arbitrate
+  dispose -- SD --> resolve_sd
+  dispose -- MM --> resolve_mm
+  dispose -- PP --> resolve_pp
+  dispose -- FICO --> resolve_fico
+  arbitrate --> resolve_sd
+  arbitrate --> resolve_mm
+  arbitrate --> resolve_pp
+  arbitrate --> resolve_fico
+  resolve_sd --> accept
+  resolve_mm --> accept
+  resolve_pp --> accept
+  resolve_fico --> accept
+  accept --> bundle
+  bundle --> execute
+  execute --> learn
+  learn --> finish([END])

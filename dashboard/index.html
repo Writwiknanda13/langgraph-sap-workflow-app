@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAP LangGraph Workflow Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Standalone LangGraph App</p>
+        <h1>SAP Workflow Node Task & Action Editor</h1>
+      </div>
+      <div class="toolbar">
+        <button id="addNodeBtn" type="button">Add Node</button>
+        <button id="resetBtn" type="button">Reset</button>
+        <button id="persistBtn" type="button">Persist To Project</button>
+        <button id="exportBtn" type="button">Export JSON</button>
+        <button id="saveBtn" type="button">Save As</button>
+        <label class="fileButton">
+          Import JSON
+          <input id="importInput" type="file" accept="application/json" />
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="canvas" aria-label="LangGraph workflow">
+        <div class="lane lane-start">
+          <button class="node" data-node="intake">intake</button>
+          <button class="node" data-node="dispose">dispose</button>
+        </div>
+
+        <div class="lane">
+          <button class="node secondary" data-node="arbitrate">arbitrate</button>
+        </div>
+
+        <div class="agentGrid">
+          <button class="node agent" data-node="resolve_sd">resolve_sd</button>
+          <button class="node agent" data-node="resolve_mm">resolve_mm</button>
+          <button class="node agent" data-node="resolve_pp">resolve_pp</button>
+          <button class="node agent" data-node="resolve_fico">resolve_fico</button>
+        </div>
+
+        <div class="lane lane-end">
+          <button class="node" data-node="accept">accept</button>
+          <button class="node" data-node="bundle">bundle</button>
+          <button class="node" data-node="execute">execute</button>
+          <button class="node" data-node="learn">learn</button>
+        </div>
+
+        <div class="customSection">
+          <div>
+            <p class="eyebrow">Custom Tuning Nodes</p>
+            <p class="hint">Custom nodes execute their tasks/actions after the selected attachment node.</p>
+          </div>
+          <div id="customNodes" class="customNodes"></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <p class="eyebrow">Selected Node</p>
+        <h2 id="nodeTitle">intake</h2>
+        <p id="nodeMeta" class="hint">Core LangGraph node</p>
+        <button id="deleteNodeBtn" class="dangerButton" type="button" hidden>Delete Custom Node</button>
+
+        <label>
+          Manual Tasks
+          <textarea id="tasksInput" rows="8" spellcheck="false"></textarea>
+        </label>
+        <p class="hint">One task per line. These are loaded into `state.node_tasks` when the node runs.</p>
+
+        <label>
+          Declarative Actions
+          <textarea id="actionsInput" rows="14" spellcheck="false"></textarea>
+        </label>
+        <div class="actionBuilder">
+          <h3>Add Action</h3>
+          <label>
+            Type
+            <select id="actionType">
+              <option value="add_log">add_log</option>
+              <option value="require_manual_review">require_manual_review</option>
+              <option value="set_state">set_state</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <input id="actionMessage" type="text" placeholder="Action message or note" />
+          </label>
+          <label>
+            State Field
+            <input id="actionField" type="text" placeholder="priority, fine_tuning_signal, reviewer..." />
+          </label>
+          <label>
+            Value / Equals
+            <input id="actionValue" type="text" placeholder="P1, feedback_recorded..." />
+          </label>
+          <button id="addActionBtn" type="button">Add Action To Node</button>
+        </div>
+        <p class="hint">
+          JSON array. Supported action types: `add_log`, `require_manual_review`, `set_state`.
+        </p>
+
+        <div class="examples">
+          <h3>Action Examples</h3>
+          <pre>[
+  {"type": "add_log", "message": "review routing"},
+  {
+    "type": "require_manual_review",
+    "when": {"field": "priority", "equals": "P1"},
+    "message": "P1 requires approval"
+  },
+  {"type": "set_state", "field": "fine_tuning_signal", "value": "recorded"}
+]</pre>
+        </div>
+
+        <div id="status" class="status">Ready</div>
+      </aside>
+    </main>
+
+    <section class="demoPanel">
+      <div class="demoHeader">
+        <div>
+          <p class="eyebrow">Capability Walkthrough</p>
+          <h2>Example Ticket Resolution With LangGraph Runtime Features</h2>
+          <p class="hint">Runs a real example ticket through the workflow and visualizes persistence, fault tolerance, event streaming, checkpoints, and time travel.</p>
+        </div>
+        <div class="demoControls">
+          <select id="demoTicketSelect"></select>
+          <button id="runDemoBtn" type="button">Run Capability Demo</button>
+        </div>
+      </div>
+
+      <div id="capabilityCards" class="capabilityCards"></div>
+
+      <div class="demoGrid">
+        <article class="demoCard">
+          <h3>Event Streaming</h3>
+          <div id="eventStream" class="eventStream"></div>
+        </article>
+        <article class="demoCard">
+          <h3>Checkpoint Timeline / Time Travel</h3>
+          <div id="checkpointTimeline" class="checkpointTimeline"></div>
+        </article>
+        <article class="demoCard">
+          <h3>Ticket Resolution</h3>
+          <div id="resolutionSummary" class="resolutionSummary"></div>
+        </article>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
